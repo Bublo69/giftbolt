@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GiftBolt</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b0914;--card:#16122a;--tx:#f5f2ff;--mut:#8f88b3;--a:#8b5cf6;--b:#22d3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{min-height:100%;background:radial-gradient(600px 300px at 85% -40px,#4c1d9566,transparent),radial-gradient(500px 300px at -10% 25%,#0e749033,transparent),var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:88px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bal{background:#ffffff0f;backdrop-filter:blur(8px);border-radius:20px;padding:6px 6px 6px 14px;display:flex;gap:8px;align-items:center;font-weight:800}
+.bal button{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:#fff;border-radius:14px;width:30px;height:30px;font-size:19px;font-weight:800}
+main{padding:0 16px}
+h2{font-size:18px;margin:6px 0 12px}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case{position:relative;border-radius:22px;padding:16px 8px 12px;text-align:center;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 10px 26px -12px var(--c1)}
+.case::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 28%,#ffffff45,transparent 62%)}
+.case>*{position:relative}
+.case:active{transform:scale(.97)}
+.case .e{font-size:58px;filter:drop-shadow(0 6px 8px #0006)}
+.case b{display:block;text-shadow:0 1px 4px #0006}
+.mini{font-size:15px;opacity:.85;margin-top:2px;letter-spacing:2px}
+.price{display:inline-block;margin-top:8px;background:#0006;border-radius:12px;padding:5px 12px;font-weight:800}
+.soft{display:block;margin:26px auto 0;background:none;border:0;color:#4d4770;font-size:12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0f0c1dee;backdrop-filter:blur(10px);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font-size:12px;font-weight:600;padding:4px}
+nav button span{display:block;font-size:22px}
+nav button.on{color:var(--tx)}
+.back{background:none;border:0;color:var(--b);font-size:15px;margin-bottom:8px}
+.banner{border-radius:20px;padding:14px;text-align:center;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.banner .e{font-size:46px}
+.roll{position:relative;overflow:hidden;background:#100c20;border-radius:18px;height:124px;margin:12px 0}
+.roll::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--b);transform:translateX(-50%);box-shadow:0 0 14px var(--b)}
+.strip{display:flex;height:100%;align-items:center;will-change:transform}
+.it{flex:0 0 96px;margin:0 4px;height:96px;border-radius:16px;background:radial-gradient(circle at 50% 35%,#ffffff1c,#14102a 72%);border:1px solid var(--c);box-shadow:inset 0 -18px 24px -14px var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:36px}
+.it small{font-size:10px;color:#cfc8ee;text-align:center;line-height:1.1;padding:0 3px}
+.it em{font-style:normal;font-size:10px;color:var(--mut)}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.list .it{flex:none;margin:0;width:auto;height:92px}
+.btn{width:100%;border:0;border-radius:16px;padding:14px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));margin-top:8px}
+.btn.alt{background:#251f45}.btn:disabled{opacity:.5}
+.row{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:16px;padding:10px 14px;margin-bottom:8px}
+.row .l{display:flex;gap:10px;align-items:center}.row .l i{font-style:normal;font-size:30px}
+.row button{background:#251f45;color:var(--tx);border:0;border-radius:12px;padding:7px 12px;font-weight:700}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+.stats div,.card{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+.stats b{display:block;font-size:20px}.stats span{color:var(--mut);font-size:12px}
+.card{text-align:left;margin-bottom:12px}
+.ava{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800}
+.link{background:#0d0a1c;border-radius:12px;padding:10px;font-size:12px;color:var(--b);word-break:break-all;margin:8px 0}
+input{width:100%;background:#0d0a1c;border:1px solid #2a2447;border-radius:12px;padding:12px;color:var(--tx);font-size:16px;margin-top:8px}
+.warn{background:#2a1f12;color:#fbbf6a;border-radius:14px;padding:12px;margin:12px 0;font-size:14px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:24px;padding:22px;text-align:center;width:100%;max-width:340px}
+.box .big{font-size:80px}
+.sheet p,.sheet li{color:#d6d0f2;margin-bottom:8px}.sheet ol{padding-left:20px}
+</style>
+</head>
+<body>
+<header><div class="logo">⚡ GiftBolt</div><div class="bal">⭐ <span id="bal">0</span><button id="topup">+</button></div></header>
+<main>
+<section id="v-cases" class="view on"><h2>🔥 Кейсы</h2><div class="grid" id="cases"></div><button class="soft" id="aboutBtn">Об игре</button></section>
+<section id="v-open" class="view"></section>
+<section id="v-inv" class="view"><h2>🎒 Инвентарь</h2><div id="inv"></div></section>
+<section id="v-prof" class="view">
+  <div style="display:flex;gap:14px;align-items:center"><div class="ava" id="ava">U</div><div><b id="uname">Игрок</b><div style="color:var(--mut)" id="uid">ID …</div></div></div>
+  <div class="stats"><div><b id="s1">0</b><span>открыто</span></div><div><b id="s2">0</b><span>предметов</span></div><div><b id="s3">0</b><span>лучший дроп</span></div></div>
+  <div class="card"><b>👥 Приглашай друзей</b><div style="color:var(--mut);font-size:13px">+5 ⭐ за каждого приглашённого · приглашено: <b id="refs" style="color:var(--tx)">0</b></div><div class="link" id="rlink"></div><button class="btn" id="rshare">Поделиться</button><button class="btn alt" id="rcopy">Скопировать ссылку</button></div>
+</section>
+<section id="v-adm" class="view"><h2>🛠 Админ-панель</h2><div class="card"><input id="at" type="number" inputmode="numeric" placeholder="ID игрока"><input id="an" type="number" inputmode="numeric" placeholder="Сколько звёзд"><button class="btn" id="aadd">Выдать ⭐</button><button class="btn alt" id="asub">Списать ⭐</button><p id="am" style="margin-top:10px;color:var(--b)"></p></div></section>
+<section id="v-about" class="view sheet">
+  <button class="back" id="aboutBack">← Назад</button>
+  <h2>Об игре</h2>
+  <p>GiftBolt — игра с кейсами. Пополняй баланс звёздами и открывай кейсы с коллекционными подарками.</p>
+  <h2>Как играть</h2>
+  <ol><li>Выбери кейс и посмотри, что в нём может выпасть.</li><li>Нажми «Открыть»: спишется цена кейса.</li><li>Выпавший подарок попадёт в инвентарь.</li><li>Подарок можно продать за внутриигровые звёзды.</li></ol>
+  <h2>Правила</h2>
+  <ol><li>Результат случаен, выигрыш не гарантирован.</li><li>Кейс может принести меньше, чем стоил.</li><li>Играй только теми звёздами, которых не жалко.</li><li>За каждого приглашённого друга начисляется 5 ⭐.</li></ol>
+  <div class="warn">🚫 Вывод звёзд и NFT-подарков невозможен. Все призы остаются внутри игры.</div>
+</section>
+</main>
+<nav>
+  <button data-v="cases" class="on"><span>📦</span>Кейсы</button>
+  <button data-v="inv"><span>🎒</span>Инвентарь</button>
+  <button data-v="prof"><span>👤</span>Профиль</button>
+  <button data-v="adm" id="admNav" style="display:none"><span>🛠</span>Админ</button>
+</nav>
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+<script>
+var API=""; // сюда вставь адрес сервера, например https://giftbolt.onrender.com
+var RAR={c:["Обычный","#94a3b8"],r:["Редкий","#38bdf8"],e:["Эпик","#c084fc"],l:["Легендарный","#fbbf24"]};
+var $=function(i){return document.getElementById(i)};
+var tg=window.Telegram&&window.Telegram.WebApp,CS=[],S={bal:0,inv:[],opened:0,best:0,refs:0,id:"…",ref:""};
+var D={id:1,bal:100,inv:[],opened:0,best:0,refs:0};
+function pick(c){var t=0;c.i.forEach(function(x){t+=x[4]});var r=Math.random()*t;for(var k=0;k<c.i.length;k++){r-=c.i[k][4];if(r<=0)return c.i[k]}return c.i[0]}
+function upd(o){return Object.assign({},D,{ref:"https://t.me/ТВОЙ_БОТ/app?startapp=r1"},o)}
+function demo(op,b){
+ if(op=="open"){var c=CS[b.case];if(D.bal<c.p)return{err:"Не хватает звёзд"};D.bal-=c.p;var w=pick(c).slice(0,4);D.inv.push(w);D.opened++;D.best=Math.max(D.best,w[3]);return upd({win:w})}
+ if(op=="sell"){var it=D.inv.splice(b.i,1)[0];D.bal+=it[3];return upd({})}
+ if(op=="topup"){D.bal+=b.amount;return upd({})}
+ return upd({})}
+async function call(op,b){
+ b=b||{};if(!API)return demo(op,b);
+ b.initData=tg?tg.initData:"";
+ try{var r=await fetch(API+"/api/"+op,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});return await r.json()}catch(e){return{err:"Нет связи с сервером"}}}
+function set(r,quiet){if(r.err){if(!quiet)alert(r.err);return false}S=r;render();return true}
+function tile(it,price){return '<div class="it" style="--c:'+RAR[it[2]][1]+'">'+it[0]+'<small>'+it[1]+'</small>'+(price?'<em>⭐ '+it[3]+'</em>':'')+'</div>'}
+function show(v){document.querySelectorAll(".view").forEach(function(x){x.classList.remove("on")});$("v-"+v).classList.add("on");
+ document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
+$("aboutBtn").onclick=function(){show("about")};$("aboutBack").onclick=function(){show("cases")};
+function head(){$("bal").textContent=S.bal}
+function render(){
+ head();
+ $("cases").innerHTML=CS.map(function(c,k){return '<div class="case" data-k="'+k+'" style="--c1:'+c.c[0]+';--c2:'+c.c[1]+'"><div class="e">'+c.e+'</div><b>'+c.n+'</b><div class="mini">'+c.i.slice(2,5).map(function(x){return x[0]}).join("")+'</div><div class="price">⭐ '+c.p+'</div></div>'}).join("");
+ document.querySelectorAll(".case").forEach(function(el){el.onclick=function(){openCase(+el.dataset.k)}});
+ $("inv").innerHTML=S.inv.length?S.inv.map(function(it,i){return '<div class="row"><div class="l"><i>'+it[0]+'</i><div><b>'+it[1]+'</b><div style="font-size:12px;color:'+RAR[it[2]][1]+'">'+RAR[it[2]][0]+'</div></div></div><button data-i="'+i+'">Продать ⭐'+it[3]+'</button></div>'}).join(""):'<p style="color:var(--mut)">Пока пусто. Открой первый кейс!</p>';
+ document.querySelectorAll("#inv button").forEach(function(b){b.onclick=async function(){set(await call("sell",{i:+b.dataset.i}))}});
+ $("s1").textContent=S.opened;$("s2").textContent=S.inv.length;$("s3").textContent=S.best;$("refs").textContent=S.refs;
+ $("uid").textContent="ID "+S.id;$("rlink").textContent=S.ref;
+ $("admNav").style.display=S.admin?"":"none";
+}
+function fill(c,win){var h="";for(var k=0;k<44;k++)h+=tile((k===36&&win)?win:pick(c));$("strip").innerHTML=h}
+function openCase(ci){
+ var c=CS[ci],v=$("v-open");
+ v.innerHTML='<button class="back" id="bk">← Назад</button><div class="banner" style="--c1:'+c.c[0]+';--c2:'+c.c[1]+'"><div class="e">'+c.e+'</div><h2 style="margin:0">'+c.n+'</h2></div><div class="roll"><div class="strip" id="strip"></div></div><button class="btn" id="go">Открыть за ⭐ '+c.p+'</button><div class="list">'+c.i.map(function(x){return tile(x,1)}).join("")+'</div>';
+ document.querySelectorAll(".view").forEach(function(x){x.classList.remove("on")});v.classList.add("on");window.scrollTo(0,0);
+ fill(c);$("bk").onclick=function(){show("cases")};
+ $("go").onclick=async function(){
+  if(S.bal<c.p){alert("Не хватает звёзд. Пополни баланс кнопкой +");return}
+  $("go").disabled=true;var r=await call("open",{case:ci});
+  if(r.err){alert(r.err);$("go").disabled=false;return}
+  var w=r.win,st=$("strip");st.style.transition="none";st.style.transform="translateX(0)";fill(c,w);
+  var target=36*104+52-st.parentElement.offsetWidth/2;void st.offsetWidth;
+  st.style.transition="transform 4.5s cubic-bezier(.12,.7,.1,1)";st.style.transform="translateX(-"+target+"px)";
+  setTimeout(function(){
+   S=r;render();
+   $("box").innerHTML='<div class="big">'+w[0]+'</div><h2>'+w[1]+'</h2><div style="color:'+RAR[w[2]][1]+';font-weight:700">'+RAR[w[2]][0]+' · ⭐ '+w[3]+'</div><button class="btn" id="again">Ещё раз</button><button class="btn alt" id="sell">Продать за ⭐ '+w[3]+'</button>';
+   $("modal").classList.add("on");
+   $("again").onclick=function(){$("modal").classList.remove("on");openCase(ci)};
+   $("sell").onclick=async function(){$("modal").classList.remove("on");set(await call("sell",{i:S.inv.length-1}));openCase(ci)};
+  },4700);
+ };
+}
+$("topup").onclick=function(){
+ $("box").innerHTML='<h2>Пополнение</h2><p style="color:var(--mut);margin-bottom:6px">Оплата настоящими Telegram Stars. Telegram покажет счёт, ты сам решаешь платить или нет.</p>'+[50,100,500,1000].map(function(n){return '<button class="btn alt" data-n="'+n+'">'+n+' ⭐</button>'}).join("")+'<button class="btn alt" id="tx" style="background:none">Закрыть</button>';
+ $("modal").classList.add("on");
+ document.querySelectorAll("#box [data-n]").forEach(function(b){b.onclick=async function(){
+  var n=+b.dataset.n;$("modal").classList.remove("on");var r=await call("topup",{amount:n});
+  if(r.err){alert(r.err);return}
+  if(r.link&&tg){tg.openInvoice(r.link,function(s){if(s=="paid")setTimeout(async function(){set(await call("me"),1)},2000)})}else set(r)}});
+ $("tx").onclick=function(){$("modal").classList.remove("on")};
+};
+function copy(t){try{navigator.clipboard.writeText(t);alert("Скопировано")}catch(e){prompt("Скопируй ссылку",t)}}
+$("rcopy").onclick=function(){copy(S.ref)};
+$("rshare").onclick=function(){var u="https://t.me/share/url?url="+encodeURIComponent(S.ref)+"&text="+encodeURIComponent("Залетай в GiftBolt, открывай кейсы с подарками ⚡");if(tg)tg.openTelegramLink(u);else window.open(u)};
+$("uid").onclick=function(){copy(String(S.id))};
+async function adm(sign){var t=+$("at").value,n=Math.abs(+$("an").value)*sign;if(!t||!n){$("am").textContent="Введи ID и сумму";return}
+ var r=await call("admin",{target:t,amount:n});$("am").textContent=r.err?r.err:"Готово. У "+t+" теперь ⭐ "+r.target_bal}
+$("aadd").onclick=function(){adm(1)};$("asub").onclick=function(){adm(-1)};
+document.addEventListener("visibilitychange",async function(){if(!document.hidden&&CS.length)set(await call("me"),1)});
+(async function(){
+ if(tg){try{tg.ready();tg.expand();var u=tg.initDataUnsafe.user;if(u){$("uname").textContent=u.first_name;$("ava").textContent=u.first_name[0]}}catch(e){}}
+ try{CS=await(await fetch("cases.json")).json()}catch(e){alert("Не загрузился cases.json");return}
+ set(await call("me"));
+})();
+</script>
+</body>
+</html>

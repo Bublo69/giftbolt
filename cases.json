@@ -1,0 +1,8 @@
+[
+{"n":"Lollipop","e":"🍭","p":25,"c":["#ff5fa2","#ff9f43"],"i":[["🍭","Lol Pop","c",10,40],["🍬","Candy Cane","c",14,30],["🧁","Bunny Muffin","r",30,16],["🍪","Cookie Heart","r",45,9],["🎂","Homemade Cake","e",120,4],["🐰","Jelly Bunny","l",400,1]]},
+{"n":"Winter","e":"❄️","p":50,"c":["#38bdf8","#6366f1"],"i":[["🎅","Santa Hat","c",22,38],["🔔","Sleigh Bell","c",30,28],["⛄","Snow Globe","r",70,18],["🌟","Hanging Star","r",100,10],["🎄","Winter Wreath","e",220,5],["🧤","Snow Mittens","l",700,1]]},
+{"n":"Love","e":"💝","p":100,"c":["#fb7185","#be123c"],"i":[["🌹","Eternal Rose","c",45,35],["🧪","Love Potion","c",60,28],["💝","Heart Locket","r",140,20],["💍","Bonded Ring","e",300,11],["💘","Trapped Heart","e",500,5],["💎","Diamond Ring","l",1500,1]]},
+{"n":"Magic","e":"🔮","p":200,"c":["#a855f7","#4f46e5"],"i":[["🧿","Evil Eye","c",90,34],["🍲","Hex Pot","c",110,28],["🪔","Genie Lamp","r",260,20],["🔷","Astral Shard","e",600,12],["🎩","Top Hat","e",900,5],["💠","Ion Gem","l",3000,1]]},
+{"n":"Luxury","e":"👑","p":500,"c":["#fbbf24","#b45309"],"i":[["⌚","Swiss Watch","c",220,35],["👜","Loot Bag","c",280,27],["🚬","Vintage Cigar","r",600,20],["🏆","Mini Oscar","e",1400,12],["🧢","Durov’s Cap","e",2500,5],["🐸","Plush Pepe","l",10000,1]]},
+{"n":"Void","e":"🖤","p":1000,"c":["#1e293b","#7c3aed"],"i":[["💀","Skull Flower","c",450,34],["🐈‍⬛","Scared Cat","c",550,28],["🪆","Voodoo Doll","r",1200,20],["📀","Record Player","e",2500,12],["💡","Light Sword","e",4500,5],["🐶","Snoop Dogg","l",20000,1]]}
+]
